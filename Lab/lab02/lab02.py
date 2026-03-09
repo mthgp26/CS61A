@@ -14,6 +14,7 @@ def composite_identity(f, g):
     False
     """
     "*** YOUR CODE HERE ***"
+    return lambda x: f(g(x)) == g(f(x))
 
 
 def sum_digits(y):
@@ -60,6 +61,18 @@ def count_cond(condition):
     8
     """
     "*** YOUR CODE HERE ***"
+    """ we should avoid nesting as possible, so we better implement a `counter` function 
+    so that we can put into the return statement implemented via lambda expression
+    """
+    def counter(N):
+      count = 0
+      for i in range(1, N+1): 
+        if condition(N, i): # need to pass two parameters
+          count += 1
+      return count
+    
+    return counter
+
 
 
 def multiple(a, b):
@@ -71,8 +84,19 @@ def multiple(a, b):
     42
     """
     "*** YOUR CODE HERE ***"
-
-
+    # 写一个辗转相除
+    temp_a = a
+    temp_b = b
+    r = a % b
+    while r != 0:
+      temp_a = temp_b
+      temp_b = r
+      r = temp_a % temp_b
+      
+    d = temp_b # d就是最大公因数
+    
+    return a * b // d
+      
 
 def cycle(f1, f2, f3):
     """Returns a function that is itself a higher-order function.
@@ -100,5 +124,22 @@ def cycle(f1, f2, f3):
     >>> do_two_cycles(1)
     19
     """
-    "*** YOUR CODE HERE ***"
-
+    "*** YOUR CODE HERE ***"  
+    def g(n):
+      def h(x):
+        if n == 0:
+          return x
+        else:
+          for i in range(1, n+1):
+            if i%3 == 1:
+              x = f1(x)
+              i = i + 1
+            elif i%3 == 2:
+              x = f2(x)
+              i = i + 1
+            else:
+              x = f3(x)
+              i = i + 1
+          return x
+      return h
+    return g
