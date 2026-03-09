@@ -22,6 +22,17 @@ def roll_dice(num_rolls, dice=six_sided):
     assert num_rolls > 0, 'Must roll at least once.'
     # BEGIN PROBLEM 1
     "*** YOUR CODE HERE ***"
+    sum = 0
+    for rolls in range(num_rolls):
+      digit = dice()
+      if digit != 1 and sum != 1:
+        sum += digit
+      else:
+        sum = 1
+      rolls == 1 + rolls
+      
+    return sum
+      
     # END PROBLEM 1
 
 
@@ -34,6 +45,10 @@ def boar_brawl(player_score, opponent_score):
     """
     # BEGIN PROBLEM 2
     "*** YOUR CODE HERE ***"
+    opponent_score_tens_digit = (opponent_score//10)%10
+    player_score_ones_digit = player_score%10
+    diff = opponent_score_tens_digit - player_score_ones_digit
+    return max(3*abs(diff), 1)
     # END PROBLEM 2
 
 
@@ -52,6 +67,10 @@ def take_turn(num_rolls, player_score, opponent_score, dice=six_sided):
     assert num_rolls <= 10, 'Cannot roll more than 10 dice.'
     # BEGIN PROBLEM 3
     "*** YOUR CODE HERE ***"
+    if num_rolls == 0:
+      return boar_brawl(player_score, opponent_score)
+    else:
+      return roll_dice(num_rolls, dice)
     # END PROBLEM 3
 
 
@@ -77,12 +96,22 @@ def num_factors(n):
     """Return the number of factors of N, including 1 and N itself."""
     # BEGIN PROBLEM 4
     "*** YOUR CODE HERE ***"
+    res = 0
+    for i in range(1, n+1):
+      if n%i == 0:
+        res = res + 1
+        
+    return res
     # END PROBLEM 4
 
 def sus_points(score):
     """Return the new score of a player taking into account the Sus Fuss rule."""
     # BEGIN PROBLEM 4
     "*** YOUR CODE HERE ***"
+    if num_factors(score) == 4 or num_factors(score) == 3:
+      while(is_prime(score) == False):
+        score = score + 1
+    return score 
     # END PROBLEM 4
 
 def sus_update(num_rolls, player_score, opponent_score, dice=six_sided):
@@ -91,8 +120,9 @@ def sus_update(num_rolls, player_score, opponent_score, dice=six_sided):
     """
     # BEGIN PROBLEM 4
     "*** YOUR CODE HERE ***"
+    score = simple_update(num_rolls, player_score, opponent_score, dice)
+    return sus_points(score)
     # END PROBLEM 4
-
 
 def always_roll_5(score, opponent_score):
     """A strategy of always rolling 5 dice, regardless of the player's score or
@@ -130,6 +160,18 @@ def play(strategy0, strategy1, update,
     who = 0  # Who is about to take a turn, 0 (first) or 1 (second)
     # BEGIN PROBLEM 5
     "*** YOUR CODE HERE ***"
+    while(score0 < goal and score1 < goal):
+      if(who == 0):
+        num_rolls = strategy0(score0, score1)
+        score0 = update(num_rolls, score0, score1, dice)
+        
+        who = 1 - who
+      else:
+        num_rolls = strategy1(score1, score0)
+        score1 = update(num_rolls, score1, score0, dice) # 注意update()的参数顺序
+        
+        who = 1 - who
+        
     # END PROBLEM 5
     return score0, score1
 
@@ -155,6 +197,7 @@ def always_roll(n):
     assert n >= 0 and n <= 10
     # BEGIN PROBLEM 6
     "*** YOUR CODE HERE ***"
+    return lambda x, y: n
     # END PROBLEM 6
 
 
@@ -186,6 +229,12 @@ def is_always_roll(strategy, goal=GOAL):
     """
     # BEGIN PROBLEM 7
     "*** YOUR CODE HERE ***"
+    const = strategy(0, 0)
+    for i in range(0, goal):
+      for j in range(0, goal):
+        if  strategy(i, j) != const:
+          return False
+    return True
     # END PROBLEM 7
 
 
@@ -202,6 +251,16 @@ def make_averaged(original_function, times_called=1000):
     """
     # BEGIN PROBLEM 8
     "*** YOUR CODE HERE ***"
+    
+    def return_function(*args):
+      sum = 0
+      for index in range(times_called):
+        sum = sum + original_function(*args)
+        index = index + 1
+      avg = sum/times_called
+      return avg
+    
+    return return_function
     # END PROBLEM 8
 
 
@@ -215,6 +274,16 @@ def max_scoring_num_rolls(dice=six_sided, times_called=1000):
     """
     # BEGIN PROBLEM 9
     "*** YOUR CODE HERE ***"
+    res = 1
+    current_max = 0
+    calculate = make_averaged(roll_dice, times_called)
+    for num in range(1, 11):
+      current = calculate(num, dice)
+      if current > current_max:
+        res = num
+        current_max = current
+    return res
+        
     # END PROBLEM 9
 
 
@@ -259,6 +328,9 @@ def boar_strategy(score, opponent_score, threshold=11, num_rolls=6):
     points, and returns NUM_ROLLS otherwise. Ignore score and Sus Fuss.
     """
     # BEGIN PROBLEM 10
+    res = boar_brawl(score, opponent_score)
+    if res >= threshold:
+      return 0
     return num_rolls  # Remove this line once implemented.
     # END PROBLEM 10
 
@@ -266,6 +338,11 @@ def boar_strategy(score, opponent_score, threshold=11, num_rolls=6):
 def sus_strategy(score, opponent_score, threshold=11, num_rolls=6):
     """This strategy returns 0 dice when your score would increase by at least threshold."""
     # BEGIN PROBLEM 11
+    # notice that it has nothing to do with what the dice really is, 
+    # because we only consider the Boar_Brawl case
+    expected_score_boar_brawl = sus_update(0, score, opponent_score)
+    if expected_score_boar_brawl - score >= threshold:
+      return 0
     return num_rolls  # Remove this line once implemented.
     # END PROBLEM 11
 
@@ -276,6 +353,18 @@ def final_strategy(score, opponent_score):
     *** YOUR DESCRIPTION HERE ***
     """
     # BEGIN PROBLEM 12
+    """Suggestion 2
+    
+    Instead of using a threshold, roll 0 whenever it would 
+    give you more points on average than rolling 6.
+    """
+    expected_score = boar_brawl(score, opponent_score)
+    print("DEBUG:", "boar_brawl done!")
+    roll_dice_average = make_averaged(roll_dice, 100) # 看来这里这个数不能太大
+    print("DEBUG:", "make_average done!")
+    if expected_score > roll_dice_average(6, six_sided):
+      print("DEBUG:", "comparison done!")
+      return 0
     return 6  # Remove this line once implemented.
     # END PROBLEM 12
 
