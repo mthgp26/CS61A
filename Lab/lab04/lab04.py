@@ -1,3 +1,6 @@
+from math import sqrt
+
+
 def divide(quotients, divisors):
     """Return a dictonary in which each quotient q is a key for the list of
     divisors that it divides evenly.
@@ -7,7 +10,7 @@ def divide(quotients, divisors):
     >>> divide(range(1, 5), range(20, 25))
     {1: [20, 21, 22, 23, 24], 2: [20, 22, 24], 3: [21, 24], 4: [20, 24]}
     """
-    return {____: ____ for ____ in ____}
+    return {q: [d for d in divisors if d % q == 0] for q in quotients}
 
 
 def buy(fruits_to_buy, prices, total_amount):
@@ -29,10 +32,10 @@ def buy(fruits_to_buy, prices, total_amount):
             print(cart)
         elif fruits and amount > 0:
             fruit = fruits[0]
-            price = ____
-            for k in ____:
+            price = prices[fruit]
+            for k in amount:
                 # Hint: The display function will help you add fruit to the cart.
-                add(____, ____, ____)
+                add(fruits[:], k-price, display(fruit,))
     add(fruits_to_buy, total_amount, '')
 
 
@@ -52,9 +55,6 @@ def display(fruit, count):
     return '[' + str(count) + ' ' + fruit + ']'
 
 
-
-
-from math import sqrt
 def distance(city_a, city_b):
     """
     >>> city_a = make_city('city_a', 0, 1)
@@ -67,6 +67,7 @@ def distance(city_a, city_b):
     5.0
     """
     "*** YOUR CODE HERE ***"
+
 
 def closer_city(lat, lon, city_a, city_b):
     """
@@ -84,6 +85,7 @@ def closer_city(lat, lon, city_a, city_b):
     'Bucharest'
     """
     "*** YOUR CODE HERE ***"
+
 
 def check_city_abstraction():
     """
@@ -110,6 +112,8 @@ def check_city_abstraction():
 
 # Treat all the following code as being behind an abstraction layer,
 # you shouldn't need to look at it.
+
+
 def make_city(name, lat, lon):
     """
     >>> city = make_city('Berkeley', 0, 1)
@@ -121,9 +125,10 @@ def make_city(name, lat, lon):
     1
     """
     if change_abstraction.changed:
-        return {"name" : name, "lat" : lat, "lon" : lon}
+        return {"name": name, "lat": lat, "lon": lon}
     else:
         return [name, lat, lon]
+
 
 def get_name(city):
     """
@@ -136,6 +141,7 @@ def get_name(city):
     else:
         return city[0]
 
+
 def get_lat(city):
     """
     >>> city = make_city('Berkeley', 0, 1)
@@ -146,6 +152,7 @@ def get_lat(city):
         return city["lat"]
     else:
         return city[1]
+
 
 def get_lon(city):
     """
@@ -170,5 +177,5 @@ def change_abstraction(change):
     """
     change_abstraction.changed = change
 
-change_abstraction.changed = False
 
+change_abstraction.changed = False

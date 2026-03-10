@@ -15,9 +15,9 @@ def print_if(s, f):
     None
     """
     for x in s:
-      "*** YOUR CODE HERE ***"
-      if f(x) == True:
-        print(x)
+        "*** YOUR CODE HERE ***"
+        if f(x) == True:
+            print(x)
 
 
 def close(s, k):
@@ -35,9 +35,9 @@ def close(s, k):
     """
     count = 0
     for i in range(len(s)):  # Use a range to loop over indices
-      "*** YOUR CODE HERE ***"
-      if abs(s[i] - i) <= k:
-        count = count + 1
+        "*** YOUR CODE HERE ***"
+        if abs(s[i] - i) <= k:
+            count = count + 1
     return count
 
 
@@ -52,7 +52,8 @@ def close_list(s, k):
     >>> close_list(t, 2)  # 2, 3, 4, and 5 are all within 2 of their index
     [2, 4, 3, 5]
     """
-    return [ s[i] for i in range(len(s)) if abs(s[i] - i) <= k]
+    return [s[i] for i in range(len(s)) if abs(s[i] - i) <= k]
+
 
 def squares(s):
     """Returns a new list containing square roots of the elements of the
@@ -91,13 +92,11 @@ def double_eights(n):
     """
     "*** YOUR CODE HERE ***"
     if n < 10:
-      return False
-    elif n%10 == 8 and (n//10)%10 == 8:
-      return True
+        return False
+    elif n % 10 == 8 and (n//10) % 10 == 8:
+        return True
     else:
-      return double_eights(n//10)
-    
-    
+        return double_eights(n//10)
 
 
 def make_onion(f, g):
