@@ -33,9 +33,15 @@ def buy(fruits_to_buy, prices, total_amount):
         elif fruits and amount > 0:
             fruit = fruits[0]
             price = prices[fruit]
-            for k in amount:
+            for k in range(1, amount + 1):
+                # 循环里嵌套一个递归本质上是DFS算法
                 # Hint: The display function will help you add fruit to the cart.
-                add(fruits[:], k-price, display(fruit,))
+                # print("DEBUG:", "current k = ", k)
+                add(fruits[1:], amount - k*price,
+                    # 注意这里必须得是k，否则display没法逐个处理，
+                    # 必须要一次得到一个水果在当前方案的最终数量
+                    # 仔细分析一下就会发现不必担心这会优先把前面的水果排完
+                    cart + display(fruit, k))  # 忘了加号连接了怎么
     add(fruits_to_buy, total_amount, '')
 
 
@@ -67,6 +73,11 @@ def distance(city_a, city_b):
     5.0
     """
     "*** YOUR CODE HERE ***"
+    x1 = get_lat(city_a)
+    x2 = get_lat(city_b)
+    y1 = get_lon(city_a)
+    y2 = get_lon(city_b)
+    return sqrt((x1 - x2)**2 + (y1 - y2)**2)
 
 
 def closer_city(lat, lon, city_a, city_b):
@@ -85,6 +96,12 @@ def closer_city(lat, lon, city_a, city_b):
     'Bucharest'
     """
     "*** YOUR CODE HERE ***"
+    d_sq_a = (lat - get_lat(city_a))**2 + (lon - get_lon(city_a))**2
+    d_sq_b = (lat - get_lat(city_b))**2 + (lon - get_lon(city_b))**2
+    if d_sq_a > d_sq_b:
+        return get_name(city_b)
+    else:
+        return get_name(city_a)
 
 
 def check_city_abstraction():
