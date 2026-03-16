@@ -38,6 +38,28 @@ def pick(paragraphs, select, k):
     """
     # BEGIN PROBLEM 1
     "*** YOUR CODE HERE ***"
+
+    def find_first_index(paragraphs, select):
+        """find the first index of the element that fit the `select` function
+        if there's not , return -1 for us to judge
+        """
+        for i in range(len(paragraphs)):
+            if select(paragraphs[i]) == True:
+                return i
+        return -1
+
+    if k == 0 and find_first_index(paragraphs, select) != -1:
+        return paragraphs[find_first_index(paragraphs, select)]
+    elif k == 0 and find_first_index(paragraphs, select) == -1:
+        return ''
+    else:
+        return pick(paragraphs[find_first_index(paragraphs, select) + 1:], select, k-1)
+
+    # Note:
+    # though it passed the test, it feels really strange,
+    # maybe there're some better way to implement
+    # and i really feel bad about the recursion here
+
     # END PROBLEM 1
 
 
@@ -54,10 +76,23 @@ def about(subject):
     >>> pick(['Cute Dog!', 'That is a cat.', 'Nice pup.'], about_dogs, 1)
     'Nice pup.'
     """
-    assert all([lower(x) == x for x in subject]), "subjects should be lowercase."
+    assert all([lower(x) == x for x in subject]
+               ), "subjects should be lowercase."
 
     # BEGIN PROBLEM 2
     "*** YOUR CODE HERE ***"
+    # 吃了没看文档的亏，文档要求使用工具函数，并且也不是传统意义的字符串匹配
+    subject = [remove_punctuation(x) for x in subject]
+
+    def find_about(paragraph):
+        s = split(lower(remove_punctuation(paragraph)))
+        for i in range(len(s)):
+            for j in range(len(subject)):
+                if s[i] == subject[j]:
+                    return True
+        return False
+
+    return find_about
     # END PROBLEM 2
 
 
@@ -88,6 +123,22 @@ def accuracy(typed, source):
     source_words = split(source)
     # BEGIN PROBLEM 3
     "*** YOUR CODE HERE ***"
+    source_count = len(source_words)
+    typed_count = len(typed_words)
+    correct_count = 0
+
+    if typed_count == 0 and source_count == 0:
+        return 100.0
+    elif typed_count == 0 or source_count == 0:  # 骚操作，因为上一个判断已经排除其中一个可能
+        return 0.0
+
+    for i in range(source_count):
+        if i >= typed_count:
+            return (correct_count/typed_count)*100
+        else:
+            if typed_words[i] == source_words[i]:
+                correct_count = correct_count + 1
+    return (correct_count/typed_count)*100
     # END PROBLEM 3
 
 
@@ -106,6 +157,7 @@ def wpm(typed, elapsed):
     assert elapsed > 0, "Elapsed time must be positive"
     # BEGIN PROBLEM 4
     "*** YOUR CODE HERE ***"
+    return (len(typed)/5)*(60/elapsed)
     # END PROBLEM 4
 
 
@@ -119,7 +171,8 @@ def memo(f):
     cache = {}
 
     def memoized(*args):
-        immutable_args = deep_convert_to_tuple(args)  # convert *args into a tuple representation
+        # convert *args into a tuple representation
+        immutable_args = deep_convert_to_tuple(args)
         if immutable_args not in cache:
             result = f(*immutable_args)
             cache[immutable_args] = result
@@ -136,6 +189,7 @@ def memo_diff(diff_function):
     def memoized(typed, source, limit):
         # BEGIN PROBLEM EC
         "*** YOUR CODE HERE ***"
+
         # END PROBLEM EC
 
     return memoized
@@ -167,6 +221,36 @@ def autocorrect(typed_word, word_list, diff_function, limit):
     """
     # BEGIN PROBLEM 5
     "*** YOUR CODE HERE ***"
+    # stupid solution, but what can i say?
+    # man! Bowen out...
+    # word_list_copy = word_list # shallow copy is the problem
+    word_list_copy = [word for word in word_list]  # so we use deep copy
+    # this is just a patch, and i don't like it
+    # maybe sometime i would rewrite this shit, but for now, just keep go on
+
+    if typed_word in word_list_copy:
+        return typed_word
+
+    diff_list = [diff_function(typed_word, word, limit)
+                 for word in word_list_copy]
+    m = min(diff_list)
+
+    if m > limit:
+        return typed_word
+
+    for j in range(len(diff_list)):
+        i = j
+        while i >= 1 and diff_list[i] < diff_list[i-1]:
+            diff_list[i-1], diff_list[i] = diff_list[i], diff_list[i-1]
+            word_list_copy[i-1], word_list_copy[i] = word_list_copy[i], word_list_copy[i-1]
+            i = i - 1
+    print("DEBUG:", "排序后得到的list为")
+    print("DEBUG:", "word_list: ")
+    print("DEBUG:", word_list)
+    print("DEBUG:", "diff_list: ")
+    print("DEBUG:", diff_list)
+    return word_list_copy[0]
+
     # END PROBLEM 5
 
 
@@ -193,7 +277,15 @@ def furry_fixes(typed, source, limit):
     5
     """
     # BEGIN PROBLEM 6
-    assert False, 'Remove this line'
+    # 以下是copilot几秒给我实现的，我想了好几天也没想明白这玩意怎么写
+    # 这么看来这个递归的逻辑本身不是很复杂，但是我把自己绕晕了
+    if limit < 0:
+        return 0
+    if not typed or not source:  # 至少有一个为空
+        return len(typed) + len(source)
+    mismatch = 0 if typed[0] == source[0] else 1
+    return mismatch + furry_fixes(typed[1:], source[1:], limit - mismatch)
+    # 其实最开始的思路是对的，这样的话相当于是把limit补给了mismatch
     # END PROBLEM 6
 
 
@@ -214,22 +306,26 @@ def minimum_mewtations(typed, source, limit):
     >>> minimum_mewtations("ckiteus", "kittens", big_limit) # ckiteus -> kiteus -> kitteus -> kittens
     3
     """
-    assert False, 'Remove this line'
-    if ___________: # Base cases should go here, you may add more base cases as needed.
+    # assert False, 'Remove this line'
+    # Base cases should go here, you may add more base cases as needed.
+    if:
         # BEGIN
         "*** YOUR CODE HERE ***"
         # END
     # Recursive cases should go below here
-    if ___________: # Feel free to remove or add additional cases
+    if:  # Feel free to remove or add additional cases
         # BEGIN
         "*** YOUR CODE HERE ***"
+
         # END
+
     else:
-        add = ... # Fill in these lines
-        remove = ...
-        substitute = ...
+        add =
+        remove =
+        substitute =
         # BEGIN
         "*** YOUR CODE HERE ***"
+
         # END
 
 
@@ -321,7 +417,8 @@ def fastest_words(words_and_times):
     >>> p1
     [4, 1, 6]
     """
-    check_words_and_times(words_and_times)  # verify that the input is properly formed
+    check_words_and_times(
+        words_and_times)  # verify that the input is properly formed
     words, times = words_and_times['words'], words_and_times['times']
     player_indices = range(len(times))  # contains an *index* for each player
     word_indices = range(len(words))    # contains an *index* for each word
@@ -334,12 +431,17 @@ def check_words_and_times(words_and_times):
     """Check that words_and_times is a {'words': words, 'times': times} dictionary
     in which each element of times is a list of numbers the same length as words.
     """
-    assert 'words' in words_and_times and 'times' in words_and_times and len(words_and_times) == 2
+    assert 'words' in words_and_times and 'times' in words_and_times and len(
+        words_and_times) == 2
     words, times = words_and_times['words'], words_and_times['times']
-    assert all([type(w) == str for w in words]), "words should be a list of strings"
-    assert all([type(t) == list for t in times]), "times should be a list of lists"
-    assert all([isinstance(i, (int, float)) for t in times for i in t]), "times lists should contain numbers"
-    assert all([len(t) == len(words) for t in times]), "There should be one word per time."
+    assert all([type(w) == str for w in words]
+               ), "words should be a list of strings"
+    assert all([type(t) == list for t in times]
+               ), "times should be a list of lists"
+    assert all([isinstance(i, (int, float))
+               for t in times for i in t]), "times lists should contain numbers"
+    assert all([len(t) == len(words) for t in times]
+               ), "There should be one word per time."
 
 
 def get_time(times, player_num, word_index):
@@ -347,8 +449,10 @@ def get_time(times, player_num, word_index):
     given a list of lists of times returned by time_per_word."""
     num_players = len(times)
     num_words = len(times[0])
-    assert word_index < len(times[0]), f"word_index {word_index} outside of 0 to {num_words-1}"
-    assert player_num < len(times), f"player_num {player_num} outside of 0 to {num_players-1}"
+    assert word_index < len(
+        times[0]), f"word_index {word_index} outside of 0 to {num_words-1}"
+    assert player_num < len(
+        times), f"player_num {player_num} outside of 0 to {num_players-1}"
     return times[player_num][word_index]
 
 
@@ -363,7 +467,7 @@ def run_typing_test(topics):
     """Measure typing speed and accuracy on the command line."""
     paragraphs = lines_from_file("data/sample_paragraphs.txt")
     random.shuffle(paragraphs)
-    select = lambda p: True
+    def select(p): return True
     if topics:
         select = about(topics)
     i = 0
