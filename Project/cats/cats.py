@@ -308,24 +308,22 @@ def minimum_mewtations(typed, source, limit):
     """
     # assert False, 'Remove this line'
     # Base cases should go here, you may add more base cases as needed.
-    if:
-        # BEGIN
-        "*** YOUR CODE HERE ***"
-        # END
-    # Recursive cases should go below here
-    if:  # Feel free to remove or add additional cases
-        # BEGIN
-        "*** YOUR CODE HERE ***"
+    if limit < 0:  # Feel free to remove or add additional cases
+        return 0
+    if typed == source:
+        return 0
+    if not typed or not source:  # 至少有一个为空
+        return len(typed)+len(source)
 
-        # END
-
+    if typed[0] == source[0]:
+        return minimum_mewtations(typed[1:], source[1:], limit)
     else:
-        add =
-        remove =
-        substitute =
+        add = 1 + minimum_mewtations(typed[0:], source[1:], limit-1)
+        remove = 1 + minimum_mewtations(typed[1:], source[0:], limit-1)
+        substitute = 1 + minimum_mewtations(typed[1:], source[1:], limit-1)
         # BEGIN
         "*** YOUR CODE HERE ***"
-
+        return min(add, remove, substitute)
         # END
 
 
@@ -372,6 +370,16 @@ def report_progress(typed, source, user_id, upload):
     """
     # BEGIN PROBLEM 8
     "*** YOUR CODE HERE ***"
+    correct = 0
+    while correct < len(typed):
+        if typed[correct] == source[correct]:
+            correct = correct + 1
+        else:
+            break
+    rate = correct/len(source)
+    d = {'id': user_id, 'progress': rate}
+    upload(d)
+    return rate
     # END PROBLEM 8
 
 
@@ -395,7 +403,10 @@ def time_per_word(words, timestamps_per_player):
     """
     tpp = timestamps_per_player  # A shorter name (for convenience)
     # BEGIN PROBLEM 9
-    times = []  # You may remove this line
+
+    def diff(list):
+        return [list[j] - list[j-1] for j in range(1, len(list))]
+    times = [diff(element) for element in tpp]
     # END PROBLEM 9
     return {'words': words, 'times': times}
 
@@ -424,6 +435,21 @@ def fastest_words(words_and_times):
     word_indices = range(len(words))    # contains an *index* for each word
     # BEGIN PROBLEM 10
     "*** YOUR CODE HERE ***"
+    fastest = [[] for player in player_indices]
+
+    def findmin(word):
+        current_min_player = 0
+        player = 0
+        for player in player_indices:
+            if times[current_min_player][word] > times[player][word]:
+                current_min_player = player
+        return current_min_player
+
+    for word in word_indices:
+        index = findmin(word)
+        fastest[index].append(words[word])
+
+    return fastest
     # END PROBLEM 10
 
 
