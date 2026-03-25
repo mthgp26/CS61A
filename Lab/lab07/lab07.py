@@ -29,7 +29,9 @@ class Account:
         return self.balance
 
     def withdraw(self, amount):
+        print("DEBUG:", "Parent class method been called")
         if amount > self.balance:
+            print("DEBUG:", "Insufficient funds case")
             return "Insufficient funds"
         if amount > self.max_withdrawal:
             return "Can't withdraw that amount"
@@ -40,6 +42,12 @@ class Account:
         """Return the number of years until balance would grow to amount."""
         assert self.balance > 0 and amount > 0 and self.interest > 0
         "*** YOUR CODE HERE ***"
+        year = 0
+        b = self.balance
+        while b <= amount:
+            b = b * (1 + self.interest)
+            year = year + 1
+        return year
 
 
 class FreeChecking(Account):
@@ -71,6 +79,16 @@ class FreeChecking(Account):
 
     "*** YOUR CODE HERE ***"
 
+    def withdraw(self, amount):
+        if self.free_withdrawals > 0:
+            self.free_withdrawals -= 1
+            print("DEBUG:", "free!")
+            msg = Account.withdraw(self, amount)
+        else:
+            print("DEBUG:", "no free")
+            msg = Account.withdraw(self, amount + self.withdraw_fee)
+        return msg
+
 
 def without(s, i):
     """Return a new linked list like s but without the element at index i.
@@ -86,6 +104,12 @@ def without(s, i):
     True
     """
     "*** YOUR CODE HERE ***"
+    if s is Link.empty:
+        return s
+    if i == 0:
+        return s.rest
+    else:
+        return Link(s.first, without(s.rest, i-1))
 
 
 def duplicate_link(s, val):
@@ -105,6 +129,15 @@ def duplicate_link(s, val):
     Link(1, Link(2, Link(2, Link(2, Link(2, Link(3))))))
     """
     "*** YOUR CODE HERE ***"
+    p = s
+    while p is not Link.empty:
+        if p.first == val:
+            tmp = p.rest
+            p.rest = Link(val, tmp)
+            p = p.rest.rest
+        else:
+            p = p.rest
+    print("DEBUG:", s)
 
 
 class Link:
@@ -147,4 +180,3 @@ class Link:
             string += str(self.first) + ' '
             self = self.rest
         return string + str(self.first) + '>'
-
