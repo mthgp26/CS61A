@@ -11,7 +11,16 @@ def cumulative_mul(t):
     >>> otherTree
     Tree(5040, [Tree(60, [Tree(3), Tree(4), Tree(5)]), Tree(42, [Tree(7)])])
     """
-    "*** YOUR CODE HERE ***"
+    # base case
+    if t.is_leaf():
+        t.label = t.label
+        return
+    else:
+        # DFS
+        for b in t.branches:
+            cumulative_mul(b)  # 这是一个后序递归，先处理子树再回到父亲节点更新
+            t.label = t.label * b.label  # 更新父节点
+        return
 
 
 def prune_small(t, n):
@@ -31,11 +40,11 @@ def prune_small(t, n):
     >>> t3
     Tree(6, [Tree(1), Tree(3, [Tree(1), Tree(2)])])
     """
-    while ____:
-        largest = max(____, key=____)
+    while len(t.branches) > n:
+        largest = max(t.branches, key=lambda b: b.label)
         t.branches.remove(largest)
     for b in t.branches:
-        ____
+        prune_small(b, n)
 
 
 def delete(t, x):
@@ -88,6 +97,7 @@ class Tree:
     >>> t.branches[1].is_leaf()
     True
     """
+
     def __init__(self, label, branches=[]):
         self.label = label
         for branch in branches:
@@ -113,4 +123,3 @@ class Tree:
             for line in b.indented():
                 lines.append('  ' + line)
         return [str(self.label)] + lines
-
