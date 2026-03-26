@@ -84,6 +84,13 @@ def max_path_sum(t):
     11
     """
     "*** YOUR CODE HERE ***"
+    if t.is_leaf():
+        return t.label
+    else:
+        sum = []
+        for b in t.branches:
+            sum.append(t.label + max_path_sum(b))
+        return max(sum)
 
 
 class Tree:
