@@ -167,6 +167,8 @@ class ThrowerAnt(Ant):
     damage = 1
     # ADD/OVERRIDE CLASS ATTRIBUTES HERE
     food_cost = 3
+    lower_bound = 0
+    upper_bound = float('inf')
 
     def nearest_bee(self):
         """Return the nearest Bee in a Place (that is not the hive) connected to
@@ -175,19 +177,30 @@ class ThrowerAnt(Ant):
         This method returns None if there is no such Bee (or none in range).
         """
         # BEGIN Problem 3 and 4
-        if self.place.bees != []:
+        # 这回先试试能不能把这个循环改成递归的写法
+        if self.place.bees:
             return random_bee(self.place.bees)
 
         front = self.place.entrance
-        while front != None:
-            if front.is_hive:
-                return None
-            else:
-                if not front.bees:
-                    front = front.entrance
-                else:
-                    return random_bee(front.bees)
+
+        if not front and not front.is_hive:
+            return random_bee(front.bees)
+
         return None
+
+        # if not self.place.bees:
+        #     return random_bee(self.place.bees)
+
+        # front = self.place.entrance
+        # while front != None:
+        #     if front.is_hive:
+        #         return None
+        #     else:
+        #         if not front.bees:
+        #             front = front.entrance
+        #         else:
+        #             return random_bee(front.bees)
+        # return None
         # END Problem 3 and 4
 
     def throw_at(self, target):
