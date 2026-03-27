@@ -178,29 +178,17 @@ class ThrowerAnt(Ant):
         """
         # BEGIN Problem 3 and 4
         # 这回先试试能不能把这个循环改成递归的写法
-        if self.place.bees:
-            return random_bee(self.place.bees)
+        # 事实证明不能这么写递归，因为参数是self，
+        # 所以说我应当试试内嵌一个递归
+        def find_nearest_bee(place, upper_bound=float('inf'), lower_bound=0):
+            if place.bees != []:
+                return random_bee(place.bees)
 
-        front = self.place.entrance
-
-        if not front and not front.is_hive:
-            return random_bee(front.bees)
-
-        return None
-
-        # if not self.place.bees:
-        #     return random_bee(self.place.bees)
-
-        # front = self.place.entrance
-        # while front != None:
-        #     if front.is_hive:
-        #         return None
-        #     else:
-        #         if not front.bees:
-        #             front = front.entrance
-        #         else:
-        #             return random_bee(front.bees)
-        # return None
+            front = place.entrance
+            if front and not front.is_hive:
+                return find_nearest_bee(front)
+            return None
+        return find_nearest_bee(self.place)
         # END Problem 3 and 4
 
     def throw_at(self, target):
