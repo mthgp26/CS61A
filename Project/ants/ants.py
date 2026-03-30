@@ -275,15 +275,22 @@ class FireAnt(Ant):
         # BEGIN Problem 5
         "*** YOUR CODE HERE ***"
         bees = self.place.bees[:]
-        print("DEBUG:", "bees = self.place.bees[:]")
-        if amount > self.health:
-            print("DEBUG:", "FireAnts gonna die")
+        print("DEBUG:", "bees are copied")
+        if amount >= self.health:  # 太傻逼了，卡了好久，Debug半天发现是没加等于号
+            print("DEBUG:", "FireAnts gonna die, more damage")
             for bee in bees:
                 Insect.reduce_health(bee, amount+self.damage)
-            self.place.bees = [bee for bee in bees if bee is not None]
+                print(
+                    "DEBUG:", "Current bee status(True for exists/False for otherwise):")
+                print("DEBUG:", bee is not None)
         else:
+            print("DEBUG:", "FireAnts still alive")
             for bee in bees:
                 Insect.reduce_health(bee, amount)
+                print(
+                    "DEBUG:", "Current bee status(True for exists/False for otherwise):")
+                print("DEBUG:", bee is not None)
+
             self.place.bees = [bee for bee in bees if bee is not None]
         Ant.reduce_health(self, amount)
 
