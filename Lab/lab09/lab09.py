@@ -9,3 +9,23 @@ def repeat(f, n):
         return lambda x: f(x)
     else:
         return lambda x: repeat(f, n-1)(f(x))
+    
+def loop_gcd(m, n):
+    """the gcd algorithm implemented by loop"""
+    r = m%n
+    while r > 0:
+        m = n
+        n = r
+        r = m%n
+    return n
+        
+        
+    
+def gcd(m, n):
+    """the gcd algorithm implemented by recursion"""
+    m, n = max(m, n), min(m, n)
+    if m%n == 0:
+        return n
+    else:
+        return gcd(n, m%n)
+    

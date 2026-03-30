@@ -36,4 +36,14 @@
       b
       a))
 
-(define (gcd a b) 'YOUR-CODE-HERE)
+(define (gcd a b) 
+    (if ( = 
+            (modulo (max a b) (min a b)) 0
+        )
+            (min a b)
+            (gcd 
+                (min a b)
+                (modulo (max a b) (min a b))
+            )
+    )
+)
