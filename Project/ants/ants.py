@@ -296,15 +296,52 @@ class FireAnt(Ant):
 
         # END Problem 5
 
-        # BEGIN Problem 6
-        # The WallAnt class
-        # END Problem 6
+# BEGIN Problem 6
+# The WallAnt class
+class WallAnt(Ant):
+    """WallAnt does nothing each turn, but it has a large health value."""
 
-        # BEGIN Problem 7
-        # The HungryAnt Class
-        # END Problem 7
+    name = 'Wall'
+    food_cost = 4
+    implemented = True
 
+    def __init__(self, health=4):
+        """Create an Ant with a HEALTH quantity."""
+        super().__init__(health)
 
+# END Problem 6
+
+# BEGIN Problem 7
+# The HungryAnt Class
+class HungryAnt(Ant):
+    """HungryAnt will select a random Bee from its place and 
+    deal damage to the Bee equal to the Bee's health, eating it whole. 
+    After eating a Bee, 
+    a HungryAnt must spend 3 turns chewing before being able to eat again. 
+    While the HungryAnt is chewing, it is not able to eat (deal damage to) any Bees. 
+    If there is no bee in its place available to eat, the HungryAnt will do nothing."""
+    name = 'Hungry'
+    chew_cooldown = 3
+    food_cost = 4
+    
+    implemented = True
+
+    def __init__(self, health=1, cooldown=0):
+        super().__init__(health)
+        self.cooldown = cooldown
+
+    def action(self, gamestate):
+        """First, check if it is chewing; if so, decrement its cooldown. 
+        Otherwise, eat a random Bee in its place by reducing the Bee's health to 0."""
+        if self.cooldown > 0:
+            self.cooldown = self.cooldown - 1
+        else:
+            if self.place.bees != []:
+                victim = random_bee(self.place.bees)
+                victim.reduce_health(victim.health)
+                self.cooldown = self.chew_cooldown
+    
+# END Problem 7
 class ContainerAnt(Ant):
     """
     ContainerAnt can share a space with other ants by containing them.
