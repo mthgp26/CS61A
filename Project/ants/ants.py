@@ -178,17 +178,26 @@ class ThrowerAnt(Ant):
         """
         # BEGIN Problem 3 and 4
         # 这回先试试能不能把这个循环改成递归的写法
-        # 事实证明不能这么写递归，因为参数是self，
+        # 事实证明不能直接写递归，因为参数是self，
         # 所以说我应当试试内嵌一个递归
         def find_nearest_bee(place, upper_bound=float('inf'), lower_bound=0):
-            if place.bees != []:
+            if upper_bound < 0:
+                return None
+
+            if lower_bound > 0:
+                front = place.entrance
+                if front is None or front.is_hive:
+                    return None
+                return find_nearest_bee(front, upper_bound - 1, lower_bound - 1)
+
+            if place.bees:
                 return random_bee(place.bees)
 
             front = place.entrance
             if front and not front.is_hive:
-                return find_nearest_bee(front)
+                return find_nearest_bee(front, upper_bound-1, lower_bound-1)
             return None
-        return find_nearest_bee(self.place)
+        return find_nearest_bee(self.place, self.upper_bound, self.lower_bound)
         # END Problem 3 and 4
 
     def throw_at(self, target):
@@ -220,6 +229,8 @@ class ShortThrower(ThrowerAnt):
     name = 'Short'
     food_cost = 2
     # OVERRIDE CLASS ATTRIBUTES HERE
+    lower_bound = 0
+    upper_bound = 3
     # BEGIN Problem 4
     implemented = True   # Change to True to view in the GUI
 
@@ -232,8 +243,10 @@ class LongThrower(ThrowerAnt):
     name = 'Long'
     food_cost = 2
     # OVERRIDE CLASS ATTRIBUTES HERE
+    lower_bound = 5
+    upper_bound = float('inf')
     # BEGIN Problem 4
-    implemented = False   # Change to True to view in the GUI
+    implemented = True  # Change to True to view in the GUI
     # END Problem 4
 
 
@@ -245,7 +258,7 @@ class FireAnt(Ant):
     food_cost = 5
     # OVERRIDE CLASS ATTRIBUTES HERE
     # BEGIN Problem 5
-    implemented = False   # Change to True to view in the GUI
+    implemented = True   # Change to True to view in the GUI
     # END Problem 5
 
     def __init__(self, health=3):
@@ -261,15 +274,28 @@ class FireAnt(Ant):
         """
         # BEGIN Problem 5
         "*** YOUR CODE HERE ***"
+        bees = self.place.bees[:]
+        print("DEBUG:", "bees = self.place.bees[:]")
+        if amount > self.health:
+            print("DEBUG:", "FireAnts gonna die")
+            for bee in bees:
+                Insect.reduce_health(bee, amount+self.damage)
+            self.place.bees = [bee for bee in bees if bee is not None]
+        else:
+            for bee in bees:
+                Insect.reduce_health(bee, amount)
+            self.place.bees = [bee for bee in bees if bee is not None]
+        Ant.reduce_health(self, amount)
+
         # END Problem 5
 
-# BEGIN Problem 6
-# The WallAnt class
-# END Problem 6
+        # BEGIN Problem 6
+        # The WallAnt class
+        # END Problem 6
 
-# BEGIN Problem 7
-# The HungryAnt Class
-# END Problem 7
+        # BEGIN Problem 7
+        # The HungryAnt Class
+        # END Problem 7
 
 
 class ContainerAnt(Ant):
