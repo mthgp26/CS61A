@@ -1,8 +1,9 @@
-############## You do not need to understand any of this code!
+# You do not need to understand any of this code!
 import base64
 ob = "CmRlZiBhZGRpdGlvbihleHByKToKICAgIGRpdmlkZW5kID0gZXhwci5maXJzdAogICAgZXhwciA9IGV4cHIucmVzdAogICAgd2hpbGUgZXhwciAhPSBuaWw6CiAgICAgICAgZGl2aXNvciA9IGV4cHIuZmlyc3QKICAgICAgICBkaXZpZGVuZCArPSBkaXZpc29yCiAgICAgICAgZXhwciA9IGV4cHIucmVzdAogICAgcmV0dXJuIGRpdmlkZW5kCgpkZWYgc3VidHJhY3Rpb24oZXhwcik6CiAgICBkaXZpZGVuZCA9IGV4cHIuZmlyc3QKICAgIGV4cHIgPSBleHByLnJlc3QKICAgIHdoaWxlIGV4cHIgIT0gbmlsOgogICAgICAgIGRpdmlzb3IgPSBleHByLmZpcnN0CiAgICAgICAgZGl2aWRlbmQgLT0gZGl2aXNvcgogICAgICAgIGV4cHIgPSBleHByLnJlc3QKICAgIHJldHVybiBkaXZpZGVuZAoKZGVmIG11bHRpcGxpY2F0aW9uKGV4cHIpOgogICAgZGl2aWRlbmQgPSBleHByLmZpcnN0CiAgICBleHByID0gZXhwci5yZXN0CiAgICB3aGlsZSBleHByICE9IG5pbDoKICAgICAgICBkaXZpc29yID0gZXhwci5maXJzdAogICAgICAgIGRpdmlkZW5kICo9IGRpdmlzb3IKICAgICAgICBleHByID0gZXhwci5yZXN0CiAgICByZXR1cm4gZGl2aWRlbmQKCmRlZiBkaXZpc2lvbihleHByKToKICAgIGRpdmlkZW5kID0gZXhwci5maXJzdAogICAgZXhwciA9IGV4cHIucmVzdAogICAgd2hpbGUgZXhwciAhPSBuaWw6CiAgICAgICAgZGl2aXNvciA9IGV4cHIuZmlyc3QKICAgICAgICBkaXZpZGVuZCAvPSBkaXZpc29yCiAgICAgICAgZXhwciA9IGV4cHIucmVzdAogICAgcmV0dXJuIGRpdmlkZW5kCg=="
 exec(base64.b64decode(ob.encode("ascii")).decode("ascii"))
 ##############
+
 
 def calc_eval(exp):
     """
@@ -14,23 +15,28 @@ def calc_eval(exp):
     3
     """
     if isinstance(exp, Pair):
-        operator = ____________ # UPDATE THIS FOR Q2, e.g (+ 1 2), + is the operator
-        operands = ____________ # UPDATE THIS FOR Q2, e.g (+ 1 2), 1 and 2 are operands
-        if operator == 'and': # and expressions
+        # UPDATE THIS FOR Q2, e.g (+ 1 2), + is the operator
+        operator = exp.first
+        # UPDATE THIS FOR Q2, e.g (+ 1 2), 1 and 2 are operands
+        operands = exp.rest
+        if operator == 'and':  # and expressions
             return eval_and(operands)
-        elif operator == 'define': # define expressions
+        elif operator == 'define':  # define expressions
             return eval_define(operands)
-        else: # Call expressions
-            return calc_apply(___________, ___________) # UPDATE THIS FOR Q2, what is type(operator)?
+        else:  # Call expressions
+            # UPDATE THIS FOR Q2, what is type(operator)?
+            return calc_apply(OPERATORS[operator], operands)
     elif exp in OPERATORS:   # Looking up procedures
         return OPERATORS[exp]
     elif isinstance(exp, int) or isinstance(exp, bool):   # Numbers and booleans
         return exp
-    elif _________________: # CHANGE THIS CONDITION FOR Q4 where are variables stored?
-        return _________________ # UPDATE THIS FOR Q4, how do you access a variable?
+    elif _________________:  # CHANGE THIS CONDITION FOR Q4 where are variables stored?
+        return _________________  # UPDATE THIS FOR Q4, how do you access a variable?
+
 
 def calc_apply(op, args):
     return op(args)
+
 
 def floor_div(args):
     """
@@ -52,9 +58,18 @@ def floor_div(args):
     20
     """
     "*** YOUR CODE HERE ***"
+    dividend = calc_eval(args.first)
+    divisor = calc_eval(args.rest.first)
+    if len(args) == 2:
+        return dividend // divisor
+    else:
+        args = Pair(dividend//divisor, args.rest.rest)
+        return floor_div(args)
+
 
 scheme_t = True   # Scheme's #t
 scheme_f = False  # Scheme's #f
+
 
 def eval_and(expressions):
     """
@@ -75,7 +90,9 @@ def eval_and(expressions):
     """
     "*** YOUR CODE HERE ***"
 
+
 bindings = {}
+
 
 def eval_define(expressions):
     """
@@ -94,7 +111,10 @@ def eval_define(expressions):
     """
     "*** YOUR CODE HERE ***"
 
-OPERATORS = { "//": floor_div, "+": addition, "-": subtraction, "*": multiplication, "/": division }
+
+OPERATORS = {"//": floor_div, "+": addition,
+             "-": subtraction, "*": multiplication, "/": division}
+
 
 class Pair:
     """A pair has two instance attributes: first and rest. rest must be a Pair or nil
@@ -107,6 +127,7 @@ class Pair:
     >>> print(s.map(lambda x: x+4))
     (5 6)
     """
+
     def __init__(self, first, rest):
         self.first = first
         self.rest = rest
@@ -146,6 +167,7 @@ class Pair:
         else:
             raise TypeError('ill-formed list')
 
+
 class nil:
     """The empty list"""
 
@@ -161,5 +183,5 @@ class nil:
     def map(self, fn):
         return self
 
-nil = nil() # Assignment hides the nil class; there is only one instance
 
+nil = nil()  # Assignment hides the nil class; there is only one instance
