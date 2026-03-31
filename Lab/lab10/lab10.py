@@ -89,6 +89,26 @@ def eval_and(expressions):
     True
     """
     "*** YOUR CODE HERE ***"
+    if len(expressions) == 0:
+        print("DEBUG:", "nil")
+        return scheme_t
+
+    if len(expressions) == 1:
+        return calc_eval(expressions.first)
+
+    result = calc_eval(expressions.first)
+    if result is scheme_f:
+        # 不能反过来写，因为scheme_f的原像是False的原像的超集，
+        # 另外is可以用来判断scheme_f，==不行
+        print("DEBUG:", "result:")
+        print("DEBUG:", result)
+        print("DEBUG:", "result is scheme_f")
+        return result
+    else:
+        print("DEBUG:", "result:")
+        print("DEBUG:", result)
+        print("DEBUG:", "result is scheme_t")
+        return eval_and(expressions.rest)
 
 
 bindings = {}
