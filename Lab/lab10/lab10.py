@@ -25,13 +25,14 @@ def calc_eval(exp):
             return eval_define(operands)
         else:  # Call expressions
             # UPDATE THIS FOR Q2, what is type(operator)?
-            return calc_apply(OPERATORS[operator], operands)
+            return calc_apply(OPERATORS[operator] if operator in OPERATORS else bindings[operator], operands)
     elif exp in OPERATORS:   # Looking up procedures
         return OPERATORS[exp]
     elif isinstance(exp, int) or isinstance(exp, bool):   # Numbers and booleans
         return exp
-    elif _________________:  # CHANGE THIS CONDITION FOR Q4 where are variables stored?
-        return _________________  # UPDATE THIS FOR Q4, how do you access a variable?
+    elif exp in bindings:  # CHANGE THIS CONDITION FOR Q4 where are variables stored?
+        # UPDATE THIS FOR Q4, how do you access a variable?
+        return bindings[exp]
 
 
 def calc_apply(op, args):
@@ -130,6 +131,23 @@ def eval_define(expressions):
     2
     """
     "*** YOUR CODE HERE ***"
+    symbol = expressions.first
+    if len(expressions.rest) == 1:
+        expression = calc_eval(expressions.rest.first)
+    if symbol in bindings:
+        bindings[symbol] = expression
+        print("DEBUG:", "symbol is bound")
+        print("DEBUG:", symbol)
+        print("DEBUG:", "bindings[symbol]:")
+        print("DEBUG:", expression)
+    else:
+        bindings.setdefault(symbol, expression)
+        print("DEBUG:", "symbol is bound")
+        print("DEBUG:", symbol)
+        print("DEBUG:", "bindings[symbol]:")
+        print("DEBUG:", expression)
+
+    return symbol
 
 
 OPERATORS = {"//": floor_div, "+": addition,
