@@ -52,10 +52,22 @@ def scheme_apply(procedure, args, env):
         # 对于内置函数的处理
         # BEGIN PROBLEM 2
         "*** YOUR CODE HERE ***"
+        # Convert the Scheme list to a Python list of arguments.
+        py_args = []
+        while args is not nil:
+            py_args.append(args.first)
+            args = args.rest
+        print("DEBUG:", py_args)
+            
+        # If procedure.need_env is True, 
+        # then add the current environment env as the last argument to this Python list
+        if procedure.need_env:
+            py_args.append(env)
         # END PROBLEM 2
         try:
             # BEGIN PROBLEM 2
             "*** YOUR CODE HERE ***"
+            return procedure.py_func(*py_args)
             # END PROBLEM 2
         except TypeError as err:
             raise SchemeError('incorrect number of arguments: {0}'.format(procedure))

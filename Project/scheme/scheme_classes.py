@@ -71,8 +71,8 @@ class BuiltinProcedure(Procedure):
 
     def __init__(self, py_func, need_env=False, name='builtin'):
         self.name = name
-        self.py_func = py_func
-        self.need_env = need_env
+        self.py_func = py_func # python中对应的实现
+        self.need_env = need_env # 是否依赖于环境
 
     def __str__(self):
         return '#[{0}]'.format(self.name)
