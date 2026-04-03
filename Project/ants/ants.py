@@ -298,6 +298,8 @@ class FireAnt(Ant):
 
 # BEGIN Problem 6
 # The WallAnt class
+
+
 class WallAnt(Ant):
     """WallAnt does nothing each turn, but it has a large health value."""
 
@@ -313,6 +315,8 @@ class WallAnt(Ant):
 
 # BEGIN Problem 7
 # The HungryAnt Class
+
+
 class HungryAnt(Ant):
     """HungryAnt will select a random Bee from its place and 
     deal damage to the Bee equal to the Bee's health, eating it whole. 
@@ -323,7 +327,7 @@ class HungryAnt(Ant):
     name = 'Hungry'
     chew_cooldown = 3
     food_cost = 4
-    
+
     implemented = True
 
     def __init__(self, health=1, cooldown=0):
@@ -340,8 +344,10 @@ class HungryAnt(Ant):
                 victim = random_bee(self.place.bees)
                 victim.reduce_health(victim.health)
                 self.cooldown = self.chew_cooldown
-    
+
 # END Problem 7
+
+
 class ContainerAnt(Ant):
     """
     ContainerAnt can share a space with other ants by containing them.
@@ -355,11 +361,15 @@ class ContainerAnt(Ant):
     def can_contain(self, other):
         # BEGIN Problem 8a
         "*** YOUR CODE HERE ***"
+        if self.ant_contained is None and other.is_container is False:
+            return True
+        return False
         # END Problem 8a
 
     def store_ant(self, ant):
         # BEGIN Problem 8a
         "*** YOUR CODE HERE ***"
+        self.ant_contained = ant 
         # END Problem 8a
 
     def remove_ant(self, ant):
@@ -380,6 +390,8 @@ class ContainerAnt(Ant):
     def action(self, gamestate):
         # BEGIN Problem 8a
         "*** YOUR CODE HERE ***"
+        if self.ant_contained is not None:
+            self.ant_contained.action(gamestate)
         # END Problem 8a
 
 
