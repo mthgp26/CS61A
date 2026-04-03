@@ -120,7 +120,17 @@ class Ant(Insect):
             place.ant = self
         else:
             # BEGIN Problem 8b
-            assert place.ant is None, 'Too many ants in {0}'.format(place)
+            # assert place.ant is None, 'Too many ants in {0}'.format(place)
+            if self.is_container:
+                # 注意这里是把self放进去
+                assert self.can_contain(place.ant), 'Too many ants in {0}'.format(place)
+                self.store_ant(place.ant)
+                place.ant = self
+            elif place.ant.can_contain(self):
+                # 这里是把self丢给place.ant
+                place.ant.store_ant(self)
+            else:
+                assert False, 'Too many ants in {0}'.format(place)
             # END Problem 8b
         Insect.add_to(self, place)
 
