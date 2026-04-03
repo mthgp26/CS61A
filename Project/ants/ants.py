@@ -104,6 +104,7 @@ class Ant(Insect):
     food_cost = 0
     is_container = False
     # ADD CLASS ATTRIBUTES HERE
+    has_doubled = False
 
     def __init__(self, health=1):
         super().__init__(health)
@@ -149,6 +150,9 @@ class Ant(Insect):
         """Double this ants's damage, if it has not already been doubled."""
         # BEGIN Problem 12
         "*** YOUR CODE HERE ***"
+        if not self.has_doubled:
+            self.damage *= 2
+            self.has_doubled = True
         # END Problem 12
 
 
@@ -478,7 +482,7 @@ class QueenAnt(ThrowerAnt):
     food_cost = 7
     # OVERRIDE CLASS ATTRIBUTES HERE
     # BEGIN Problem 12
-    implemented = False   # Change to True to view in the GUI
+    implemented = True   # Change to True to view in the GUI
     # END Problem 12
 
     def action(self, gamestate):
@@ -487,6 +491,16 @@ class QueenAnt(ThrowerAnt):
         """
         # BEGIN Problem 12
         "*** YOUR CODE HERE ***"
+        start = self.place    
+        behind = start.exit
+        while behind is not None:
+            if behind.ant is not None:
+                behind.ant.double() 
+                if behind.ant.is_container\
+                    and behind.ant.ant_contained is not None:
+                    behind.ant.ant_contained.double()
+            behind = behind.exit  
+        ThrowerAnt.action(self, gamestate)
         # END Problem 12
 
     def reduce_health(self, amount):
@@ -495,6 +509,9 @@ class QueenAnt(ThrowerAnt):
         """
         # BEGIN Problem 12
         "*** YOUR CODE HERE ***"
+        Ant.reduce_health(self, amount)
+        if self.health <= 0:
+            ants_lose()
         # END Problem 12
 
 
