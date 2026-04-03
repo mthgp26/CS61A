@@ -66,6 +66,7 @@ def validate_type(val, predicate, k, name):
 
 def validate_procedure(procedure):
     """Check that PROCEDURE is a valid Scheme procedure."""
+    # 检查procedure是否valid
     if not scheme_procedurep(procedure):
         raise SchemeError('{0} is not callable: {1}'.format(
             type(procedure).__name__.lower(), repl_str(procedure)))

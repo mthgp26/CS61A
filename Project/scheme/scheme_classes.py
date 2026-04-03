@@ -14,8 +14,8 @@ class Frame:
 
     def __init__(self, parent):
         """An empty frame with parent frame PARENT (which may be None)."""
-        self.bindings = {}
-        self.parent = parent
+        self.bindings = {} # 记录绑定关系
+        self.parent = parent # 记录父帧
 
     def __repr__(self):
         if self.parent is None:
@@ -27,6 +27,7 @@ class Frame:
         """Define Scheme SYMBOL to have VALUE."""
         # BEGIN PROBLEM 1
         "*** YOUR CODE HERE ***"
+        
         # END PROBLEM 1
 
     def lookup(self, symbol):

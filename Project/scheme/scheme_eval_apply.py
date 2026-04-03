@@ -19,18 +19,22 @@ def scheme_eval(expr, env, _=None): # Optional third argument is ignored
     >>> scheme_eval(expr, create_global_frame())
     4
     """
-    # Evaluate atoms
-    if scheme_symbolp(expr):
+    # Evaluate atoms 原子类型求值
+    if scheme_symbolp(expr): 
+        # 如果已经定义过宏，直接查找当前环境的lookup
         return env.lookup(expr)
-    elif self_evaluating(expr):
+    elif self_evaluating(expr): 
+        # 如果是自求值语句（int, boolean, nil）直接返回求值结果
         return expr
 
-    # All non-atomic expressions are lists (combinations)
-    if not scheme_listp(expr):
+    # All non-atomic expressions are lists (combinations) 组合类型求值
+    if not scheme_listp(expr): 
+        # 对于语法错误的表达式，掷出异常
         raise SchemeError('malformed list: {0}'.format(repl_str(expr)))
     first, rest = expr.first, expr.rest
     if scheme_symbolp(first) and first in scheme_forms.SPECIAL_FORMS:
-        return scheme_forms.SPECIAL_FORMS[first](rest, env)
+        return scheme_forms.SPECIAL_FORMS[first](rest, env) 
+        # 将expr格式化找到对应的special form进行处理
     else:
         # BEGIN PROBLEM 3
         "*** YOUR CODE HERE ***"
@@ -39,10 +43,13 @@ def scheme_eval(expr, env, _=None): # Optional third argument is ignored
 def scheme_apply(procedure, args, env):
     """Apply Scheme PROCEDURE to argument values ARGS (a Scheme list) in
     Frame ENV, the current environment."""
+    # 实现函数/procedure作用
     validate_procedure(procedure)
     if not isinstance(env, Frame):
+        # 如果env不是一个Frame实例，则出错
        assert False, "Not a Frame: {}".format(env)
     if isinstance(procedure, BuiltinProcedure):
+        # 对于内置函数的处理
         # BEGIN PROBLEM 2
         "*** YOUR CODE HERE ***"
         # END PROBLEM 2
@@ -53,10 +60,12 @@ def scheme_apply(procedure, args, env):
         except TypeError as err:
             raise SchemeError('incorrect number of arguments: {0}'.format(procedure))
     elif isinstance(procedure, LambdaProcedure):
+        # 处理lambda语句
         # BEGIN PROBLEM 9
         "*** YOUR CODE HERE ***"
         # END PROBLEM 9
     elif isinstance(procedure, MuProcedure):
+        # 处理mu语句
         # BEGIN PROBLEM 11
         "*** YOUR CODE HERE ***"
         # END PROBLEM 11
