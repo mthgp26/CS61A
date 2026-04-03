@@ -38,6 +38,21 @@ def scheme_eval(expr, env, _=None): # Optional third argument is ignored
     else:
         # BEGIN PROBLEM 3
         "*** YOUR CODE HERE ***"
+        if not isinstance(expr.first, Pair): 
+            operator = env.lookup(expr.first)
+            print("DEBUG:", "operator is:")
+            print("DEBUG:", operator)
+        else:
+            print("DEBUG:", "expr.first is a Pair instance")
+            operator = scheme_eval(expr.first, env)
+            
+        if expr.rest is not nil:
+            operands = Pair.map(expr.rest, lambda expr: scheme_eval(expr, env))
+            return scheme_apply(operator, operands, env)
+        else:
+            return scheme_apply(operator, nil, env)
+        
+        # and these argument values.
         # END PROBLEM 3
 
 def scheme_apply(procedure, args, env):
@@ -58,7 +73,6 @@ def scheme_apply(procedure, args, env):
             py_args.append(args.first)
             args = args.rest
         print("DEBUG:", py_args)
-            
         # If procedure.need_env is True, 
         # then add the current environment env as the last argument to this Python list
         if procedure.need_env:
