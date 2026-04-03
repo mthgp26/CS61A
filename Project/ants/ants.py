@@ -77,6 +77,7 @@ class Insect:
         if self.health <= 0:
             self.zero_health_callback()
             self.place.remove_insect(self)
+            print("DEBUG:", "current insect has been correctly removed")
 
     def action(self, gamestate):
         """The action performed each turn."""
@@ -301,7 +302,6 @@ class FireAnt(Ant):
                     "DEBUG:", "Current bee status(True for exists/False for otherwise):")
                 print("DEBUG:", bee is not None)
 
-            self.place.bees = [bee for bee in bees if bee is not None]
         Ant.reduce_health(self, amount)
 
         # END Problem 5
@@ -420,6 +420,24 @@ class BodyguardAnt(ContainerAnt):
 
 # BEGIN Problem 9
 # The TankAnt class
+class TankAnt(ContainerAnt):
+    """a TankAnt protects an ant in its place 
+    and also deals 1 damage to all bees in its place each turn."""
+    
+    name = 'Tank'
+    damage = 1
+    food_cost = 6
+    implemented = True 
+    
+    def __init__(self, health=2):
+        super().__init__(health)
+
+    def action(self, gamestate):
+        bees = self.place.bees[:]
+        for bee in bees:
+            print("DEBUG:", "current bee is under damage")
+            bee.reduce_health(self.damage)
+        super().action(gamestate)
 # END Problem 9
 
 
@@ -594,7 +612,10 @@ class Bee(Insect):
         super().add_to(place)
 
     def remove_from(self, place):
-        place.bees.remove(self)
+        place.bees.remove(self) 
+        # 这里是关键，remove_from本身就把bee注销掉了
+        # 之前一直以为bees的remove_from是继承自Insect，没想到它重写了
+        # 吃了不看代码的亏
         super().remove_from(place)
 
     def scare(self, length):
