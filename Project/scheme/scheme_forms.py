@@ -82,11 +82,13 @@ def do_lambda_form(expressions, env):
     >>> do_lambda_form(read_line("((x) (+ x 2))"), env) # evaluating (lambda (x) (+ x 2))
     LambdaProcedure(Pair('x', nil), Pair(Pair('+', Pair('x', Pair(2, nil))), nil), <Global Frame>)
     """
-    validate_form(expressions, 2)
+    validate_form(expressions, 2) # 这里的意思是至少有一个语句作为body
     formals = expressions.first
     validate_formals(formals)
     # BEGIN PROBLEM 7
     "*** YOUR CODE HERE ***"
+    body = Pair(expressions.rest.first, expressions.rest.rest)
+    return LambdaProcedure(formals, body, env)
     # END PROBLEM 7
 
 def do_if_form(expressions, env):

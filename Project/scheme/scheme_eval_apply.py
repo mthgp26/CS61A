@@ -126,7 +126,6 @@ def eval_all(expressions, env):
     else:
         scheme_eval(expressions.first, env)
         return eval_all(expressions.rest, env)
-        
     # END PROBLEM 6
 
 
