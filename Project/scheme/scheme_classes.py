@@ -28,6 +28,11 @@ class Frame:
         # BEGIN PROBLEM 1
         "*** YOUR CODE HERE ***"
         self.bindings[symbol] = value
+        # print("DEBUG:", "bindings has been done!")
+        # print("DEBUG:", "symbol:")
+        # print("DEBUG:", symbol)
+        # print("DEBUG:", "value:")
+        # print("DEBUG:", self.bindings[symbol])
         # END PROBLEM 1
 
     def lookup(self, symbol):
@@ -39,6 +44,7 @@ class Frame:
         elif self.parent is not None:
             return self.parent.lookup(symbol)
         # END PROBLEM 1
+        print("DEBUG: ", "calling the Frame.lookup(symbol)")
         raise SchemeError('unknown identifier: {0}'.format(symbol))
 
 

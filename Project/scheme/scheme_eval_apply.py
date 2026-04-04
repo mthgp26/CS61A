@@ -22,8 +22,12 @@ def scheme_eval(expr, env, _=None): # Optional third argument is ignored
     # Evaluate atoms 原子类型求值
     if scheme_symbolp(expr): 
         # 如果已经定义过宏，直接查找当前环境的lookup
+        print("DEBUG:", "===symbol===")
+        print("DEBUG:", expr)
         return env.lookup(expr)
     elif self_evaluating(expr): 
+        print("DEBUG:", "===self_evaluating===")
+        print("DEBUG:", expr)
         # 如果是自求值语句（int, boolean, nil）直接返回求值结果
         return expr
 
