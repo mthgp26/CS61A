@@ -63,6 +63,14 @@ class Frame:
             raise SchemeError('Incorrect number of arguments to function call')
         # BEGIN PROBLEM 8
         "*** YOUR CODE HERE ***"
+        child = Frame(self)
+        while formals is not nil:
+            symbol = formals.first
+            value = vals.first
+            child.define(symbol, value)
+            formals = formals.rest
+            vals = vals.rest
+        return child
         # END PROBLEM 8
 
 ##############
