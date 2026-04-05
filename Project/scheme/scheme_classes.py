@@ -28,11 +28,6 @@ class Frame:
         # BEGIN PROBLEM 1
         "*** YOUR CODE HERE ***"
         self.bindings[symbol] = value
-        # print("DEBUG:", "bindings has been done!")
-        # print("DEBUG:", "symbol:")
-        # print("DEBUG:", symbol)
-        # print("DEBUG:", "value:")
-        # print("DEBUG:", self.bindings[symbol])
         # END PROBLEM 1
 
     def lookup(self, symbol):
@@ -121,7 +116,7 @@ class MuProcedure(Procedure):
      -----------------
             \   ^__^
              \  (oo)\_______
-                (__)\       )\/\
+                (__)\       )\/
                     ||----w |
                     ||     ||
     """

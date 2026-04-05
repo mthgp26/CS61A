@@ -20,17 +20,10 @@ def scheme_eval(expr, env, _=None): # Optional third argument is ignored
     4
     """
     # Evaluate atoms 原子类型求值
-    print("DEBUG:", "===calling scheme_eval()===")
-    print("DEBUG:", "expr:")
-    print("DEBUG:", expr)
     if scheme_symbolp(expr): 
         # 如果已经定义过宏，直接查找当前环境的lookup
-        print("DEBUG:", "===symbol===")
-        print("DEBUG:", expr)
         return env.lookup(expr)
     elif self_evaluating(expr): 
-        print("DEBUG:", "===self_evaluating===")
-        print("DEBUG:", expr)
         # 如果是自求值语句（int, boolean, nil）直接返回求值结果
         return expr
 
@@ -47,10 +40,7 @@ def scheme_eval(expr, env, _=None): # Optional third argument is ignored
         "*** YOUR CODE HERE ***"
         if not isinstance(expr.first, Pair): 
             operator = env.lookup(expr.first)
-            print("DEBUG:", "operator is:")
-            print("DEBUG:", operator)
         else:
-            print("DEBUG:", "expr.first is a Pair instance")
             operator = scheme_eval(expr.first, env)
             
         if expr.rest is not nil:
@@ -79,7 +69,6 @@ def scheme_apply(procedure, args, env):
         while args is not nil:
             py_args.append(args.first)
             args = args.rest
-        print("DEBUG:", py_args)
         # If procedure.need_env is True, 
         # then add the current environment env as the last argument to this Python list
         if procedure.need_env:
@@ -104,6 +93,8 @@ def scheme_apply(procedure, args, env):
         # 处理mu语句
         # BEGIN PROBLEM 11
         "*** YOUR CODE HERE ***"
+        new_env = env.make_child_frame(procedure.formals, args)
+        return eval_all(procedure.body, new_env)
         # END PROBLEM 11
     else:
         assert False, "Unexpected procedure: {}".format(procedure)
