@@ -211,6 +211,16 @@ def make_let_frame(bindings, env):
     names = vals = nil
     # BEGIN PROBLEM 14
     "*** YOUR CODE HERE ***"
+    while bindings is not nil:
+        validate_form(bindings.first, 2, 2)
+        print("DEBUG:", "name:")
+        print("DEBUG:", bindings.first.first)
+        print("DEBUG:", "val(has not been evaluated):")
+        print("DEBUG:", bindings.first.rest)
+        names = Pair(bindings.first.first, names)
+        vals = Pair(scheme_eval(bindings.first.rest.first, env), vals)
+        bindings = bindings.rest
+    validate_formals(names)
     # END PROBLEM 14
     return env.make_child_frame(names, vals)
 

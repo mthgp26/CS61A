@@ -20,6 +20,9 @@ def scheme_eval(expr, env, _=None): # Optional third argument is ignored
     4
     """
     # Evaluate atoms 原子类型求值
+    print("DEBUG:", "===calling scheme_eval()===")
+    print("DEBUG:", "expr:")
+    print("DEBUG:", expr)
     if scheme_symbolp(expr): 
         # 如果已经定义过宏，直接查找当前环境的lookup
         print("DEBUG:", "===symbol===")
