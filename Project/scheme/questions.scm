@@ -7,8 +7,8 @@
 ;; Returns a list of two-element lists
 (define (enumerate s)
   ; BEGIN PROBLEM 15
-  'replace-this-line
-  )
+
+)
   ; END PROBLEM 15
 
 ;; Problem 16
@@ -17,8 +17,7 @@
 ;; the merged lists.
 (define (merge ordered? s1 s2)
   ; BEGIN PROBLEM 16
-  'replace-this-line
-  )
+)
   ; END PROBLEM 16
 
 ;; Optional Problem 2

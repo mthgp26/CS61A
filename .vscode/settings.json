@@ -2,7 +2,7 @@
   "editor.insertSpaces": true,
     "editor.tabSize": 4,
     // 可选：保存时格式化
-    "editor.formatOnSave": true,
+    "editor.formatOnSave": false,
     // 针对特定语言（如Python）的缩进
     "[python]": {
         "editor.tabSize": 4
