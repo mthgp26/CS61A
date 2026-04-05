@@ -129,6 +129,14 @@ def do_and_form(expressions, env):
     """
     # BEGIN PROBLEM 12
     "*** YOUR CODE HERE ***"
+    if expressions is nil:
+        return True
+    
+    res = scheme_eval(expressions.first, env)
+    if is_scheme_false(res) or expressions.rest is nil:
+        return res
+    else:
+        return do_and_form(expressions.rest, env)
     # END PROBLEM 12
 
 def do_or_form(expressions, env):
@@ -147,6 +155,14 @@ def do_or_form(expressions, env):
     """
     # BEGIN PROBLEM 12
     "*** YOUR CODE HERE ***"
+    if expressions is nil:
+        return False
+    
+    res = scheme_eval(expressions.first, env)
+    if is_scheme_true(res):
+        return res
+    else:
+        return do_or_form(expressions.rest, env)
     # END PROBLEM 12
 
 def do_cond_form(expressions, env):
