@@ -213,10 +213,6 @@ def make_let_frame(bindings, env):
     "*** YOUR CODE HERE ***"
     while bindings is not nil:
         validate_form(bindings.first, 2, 2)
-        print("DEBUG:", "name:")
-        print("DEBUG:", bindings.first.first)
-        print("DEBUG:", "val(has not been evaluated):")
-        print("DEBUG:", bindings.first.rest)
         names = Pair(bindings.first.first, names)
         vals = Pair(scheme_eval(bindings.first.rest.first, env), vals)
         bindings = bindings.rest
